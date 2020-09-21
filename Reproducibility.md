@@ -6,12 +6,12 @@ First, you need to make sure that you satisfy all requirements for this project 
 In the following, we assume a Quartus Prime / Vivado installation pointed to by an environment variables (with the required licenses, obviously). For example:
 
 **Xilinx**
-
-`TOOLCHAIN="/data/Xilinx/Vivado/2020.1/bin`
+`PRODUCT="Vivado`
+`TOOLCHAIN=/data/Xilinx/Vivado/2020.1/bin`
 
 **Quartus Prime Pro**
-
-`TOOLCHAIN="/data/intelFPGA_pro/19.3/quartus/bin/quartus`
+`PRODUCT=Quartus`
+`TOOLCHAIN=/data/intelFPGA_pro/19.3/quartus/bin/quartus`
 
 ## Automated Tuning
 These experiments have quite a few parameters:
@@ -78,7 +78,9 @@ For column sketches, you then run:
     -descriptor_path $DESCRIPTOR
     -dp $DP
     -template_path $CONTROLLER
+    -toolchain $PRODUCT
     -toolchain_prefix $TOOLCHAIN
+    -toolchain 
     -cfactor 4
     -dfactor 4
     -initial_guess 16
@@ -94,6 +96,7 @@ For row and matrix sketches with a number of rows `NROWS` (fixed to one for row 
     -memseg_depth $DEPTH
     -dp $DP
     -template_path $CONTROLLER
+    -toolchain $PRODUCT
     -toolchain_prefix $TOOLCHAIN
     -fixrows NROWS
     -cfactor 4
