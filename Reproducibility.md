@@ -112,5 +112,7 @@ Let auotune run for all parameters and collect the summary sizes for the generat
 Resource consumption, Fmax, MA vs. SU
 
 ## Energy Consumption
+TBD
 
 ## Handwritten
+Generate an accelerator using autotune for CM with five rows on XUS with a data parallelism degree of one. The target operating frequency has to be set to 497 MHz.
