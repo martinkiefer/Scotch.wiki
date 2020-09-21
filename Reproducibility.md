@@ -109,10 +109,10 @@ Note that each individual experiment takes several days so you definitely want t
 Let auotune run for all parameters and collect the summary sizes for the generated accelerators. The throughput is computed as the degree of data parallelism times the operating frequency times 32 as we are always using 32 Bit input values and processing rates are static.
 
 ## Code Generator
-Resource consumption, Fmax, MA vs. SU
+TBD
 
 ## Energy Consumption
 TBD
 
 ## Handwritten
-Generate an accelerator using autotune for CM with five rows on XUS with a data parallelism degree of one. The target operating frequency has to be set to 497 MHz.
+Generate an accelerator using autotune as described in the Automated Tuning Section. The accelerator has to be CM with five rows on XUS with a data parallelism degree of one. The target operating frequency has to be set to 497 MHz.
