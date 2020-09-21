@@ -6,7 +6,7 @@ First, you need to make sure that you satisfy all requirements for this project 
 In the following, we assume a Quartus Prime / Vivado installation pointed to by an environment variables (with the required licenses, obviously). For example:
 
 **Xilinx**
-`PRODUCT="Vivado`
+`PRODUCT=Vivado`
 `TOOLCHAIN=/data/Xilinx/Vivado/2020.1/bin`
 
 **Quartus Prime Pro**
