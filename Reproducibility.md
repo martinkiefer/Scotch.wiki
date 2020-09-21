@@ -106,7 +106,7 @@ Then, the number of columns is optimized. You may also optimize the number of co
 Note that each individual experiment takes several days so you definitely want to start the command in a tmux session.
 
 ### Evaluation
-You let the experiments run and collect the summary sizes for the generated accelerators. The throughput is computed as the degree of data parallelism times the operating frequency times 32 as we are always using 32 Bit input values and processing rates are static.
+Let auotune run for all parameters and collect the summary sizes for the generated accelerators. The throughput is computed as the degree of data parallelism times the operating frequency times 32 as we are always using 32 Bit input values and processing rates are static.
 
 ## Code Generator
 Resource consumption, Fmax, MA vs. SU
