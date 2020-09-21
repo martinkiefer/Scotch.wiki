@@ -49,7 +49,7 @@ Our ScotchDSL implementations are located in the /Sketches folder. Depending on 
 
 The argument to the Autotune Algorithm is the sketch descriptor in the corresponding folder. So, if you want to do AGMS with a data parallelism degree of 4 using Map-Apply, your descriptor is gonna be:
 
-`export DESCRIPTOR=../Sketches/Map-Apply/AGMS-DP4/descriptor.json`
+`DESCRIPTOR=../Sketches/Map-Apply/AGMS-DP4/descriptor.json`
 
 
 ### Run the Autotune Algorithm
