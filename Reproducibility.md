@@ -1,11 +1,115 @@
 # Reproducibility
 This page explains how the experiments in the paper 'Scotch: Generating FPGA-Accelerators for Sketching at Line Rate' (publication pending) can be reproduced.
 
-## Code Generator
-Resource consumption, Fmax, MA vs. SU
+First, you need to make sure that you satisfy all requirements for this project listed on the project main page. Baselines require GCC+CUDA.
+
+In the following, we assume a Quartus Prime / Vivado installation pointed to by an environment variables (with the required licenses, obviously). For example:
+
+**Xilinx**
+
+`TOOLCHAIN="/data/Xilinx/Vivado/2020.1/bin`
+
+**Quartus Prime Pro**
+
+`TOOLCHAIN="/data/intelFPGA_pro/19.3/quartus/bin/quartus`
 
 ## Automated Tuning
-Size, Fmax
+These experiments have quite a few parameters:
+* Toolchain+FPGA, 
+* Degree of Data Parallelism
+* Operating Frequency
+* Algorithm (+ number of rows / columns)
+
+But, fortunately, after you have things set up it's just a call to autotune.py and you can do something else for a while. 
+
+### Selecting an I/O template
+First, you have to prepare an approritate I/O controller. First, pick the FPGA, the algorithm, and the degree of data parallelism.
+
+Given that, the following table will help you to pick the appropriate I/O controller from the I/O controller folder. It consists of three parts: A prefix, the degree of data parallelism, and an optional suffix.
+
+| FPGA | PREFIX |
+| ------------- | ------------- |
+| A10  | A10-10AX115S2F45I1SG-dummy-superior-flex- |
+| S10  | S10-1SG280HU2F50E2VG-dummy-superior-flex- |
+| XUS  | xcvu29p-fsga2577-2L-e-flex- |
+| XUS+  | xcvu7p-flva2104-3-e-flex- |
+
+Next, you append the degree of data parallelism `DP` (1,4,8,16). If your target algorithm is gonna be HLL you want to append the suffix "-32-6". 
+
+Let's say you want to do AGMS on Arria 10 with a data parallelism degree of 4, then you want the I/O controller `A10-10AX115S2F45I1SG-dummy-superior-flex-4`.
+
+`CONTROLLER=../IO-Controllers/A10-10AX115S2F45I1SG-dummy-superior-flex-4`
+
+The I/O templates have a target operating frequency of 400 MHz. If you want to run a different operating frequency, change the `FMAX` variable in the `compile.sh` script in the I/O controller folder.
+
+
+
+### Select a Sketch Descriptor
+Our ScotchDSL implementations are located in the /Sketches folder. Depending on whether you want to do Map-Apply (column-sketches only) or Select-Update (all kinds of sketches), you want to check the corresponding subfolder. If you are using Map-Apply, be sure that the data parallelism selected for the I/O controller and the algorithm (DP suffix) 
+
+The argument to the Autotune Algorithm is the sketch descriptor in the corresponding folder. So, if you want to do AGMS with a data parallelism degree of 4 using Map-Apply, your descriptor is gonna be:
+
+`export DESCRIPTOR=../Sketches/Map-Apply/AGMS-DP4/descriptor.json`
+
+
+### Run the Autotune Algorithm
+Now we have to fix the remaining parameters of the autotune algorithm.
+
+First, we have to select the code generation mode:
+| Sketch Type | Mode |
+| ------------- | ------------- |
+| Column Sketch (Select-Update)  | `export MODE=column` |
+| Column Sketch (Map-Apply)   | `export MODE=column-ma`|
+| Matrix / Row Sketches (Select-Update)  | `export MODE=matrix`|
+
+If you are running in matrix mode, you will have to select the depth of the memory segments according to the BRAM blocks on the FPGA used. Here are the ones we used for our experiments:
+
+| FPGA | Sketch | |
+| ------ | -----|---|
+| A10, S10  | HLL | `export DEPTH=2048` |
+| A10, S10  | others | `export DEPTH=512` |
+| XUS+   | all | `export DEPTH=4096` |
+| XUS   | CM | `export DEPTH=1024` |
+
+For column sketches, you then run:
+
+`python3 ReplicatedMatrixSketchGenerator.py plain 
+    -generator $MODE 
+    -descriptor_path $DESCRIPTOR
+    -dp $DP
+    -template_path $CONTROLLER
+    -toolchain_prefix $TOOLCHAIN
+    -cfactor 4
+    -dfactor 4
+    -initial_guess 16
+`
+
+Then, the number of rows is optimized.
+
+For row and matrix sketches with a number of rows `NROWS` (fixed to one for row sketches), you have to call:
+
+`python3 autotune.py plain 
+    -generator $MODE 
+    -descriptor_path $DESCRIPTOR
+    -memseg_depth $DEPTH
+    -dp $DP
+    -template_path $CONTROLLER
+    -toolchain_prefix $TOOLCHAIN
+    -fixrows NROWS
+    -cfactor 4
+    -dfactor 4
+    -initial_guess 16
+`
+
+Then, the number of columns is optimized. You may also optimize the number of columns by using `-fixcols` instead.
+
+Note that each individual experiment takes several days so you definitely want to start the command in a tmux session.
+
+### Evaluation
+You let the experiments run and collect the summary sizes for the generated accelerators. The throughput is computed as the degree of data parallelism times the operating frequency times 32 as we are always using 32 Bit input values and processing rates are static.
+
+## Code Generator
+Resource consumption, Fmax, MA vs. SU
 
 ## Energy Consumption
 
