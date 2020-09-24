@@ -1,7 +1,7 @@
 # Reproducibility
 This page explains how the experiments in the paper 'Scotch: Generating FPGA-Accelerators for Sketching at Line Rate' (publication pending) can be reproduced.
 
-First, you need to make sure that you satisfy all requirements for this project listed on the project main page. Baselines require GCC+CUDA.
+First, you need to make sure that you satisfy all requirements for this project listed on the project main page. Baselines require GCC/CUDA.
 
 In the following, we assume a Quartus Prime / Vivado installation pointed to by an environment variables (with the required licenses, obviously). For example:
 
@@ -113,7 +113,22 @@ Then, the number of columns is optimized. You may also optimize the number of co
 Note that each individual experiment takes several days so you definitely want to start the command in a tmux session.
 
 ### Baselines
-TBD
+All baseline implementations are given in [the /Baselines folder.](https://github.com/martinkiefer/Scotch/tree/master/Baselines). For each algorithm, we provide one CPU variant and at least one GPU variant.
+
+
+#### CPU
+The CPU baselines are very straightforward to use. Each core operates on a sequential chunk of the input data and constructs it's own sketch similar to the replication performed in Scotch. As CPUs have sufficiently large per-core caches, this implementation strategy works well for all summary sizes covered in our evaluation. We use OpenMP for multi-threading and AVX512 instructions with GCC vector types, so be sure that your CPU is recent enough for AVX512.
+
+For MinHash and AGMS, execute
+
+`./sketch $num_rows $num_threads`
+
+For all the others:
+
+`./sketch $num_rows $num_cols $num_threads`
+
+Set the number of threads to the number of hardware threads available on your CPU. For us, it was 48 (2x12+HT). For row sketches (FC, HLL), you want to set $num_rows to 1.
+
 
 ### Evaluation
 Let auotune run for all parameters and collect the summary sizes for the generated accelerators. The throughput is computed as the degree of data parallelism times the operating frequency times 32 as we are always using 32 Bit input values and processing rates are static.
