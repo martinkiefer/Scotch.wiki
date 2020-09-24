@@ -142,6 +142,7 @@ For AGMS and HLL, each thread builds one counter of the sketch over a chunk of t
 For CM and FAGMS, we provide two implementation strategies. 
 
  _Row-by-Row_: For each row, all threads cooperatively make one coalesced pass over the input data and update the row using atomics. This implementation strategy works well for sketches with a large number of columns as collisions are less likely and cache locality is increased.
+
  _Row-Parallel_: Each thread is assigned to one particular row and a stride of the input data. It updates the row cooperatively with the other threads using atomics. This implementation strategy works well for smaller sketches as all rows fit into the cache simultaneously and the chance of collision is decreased. For these algorithms, you execute:
 
 `./sketch $num_rows $num_cols`
