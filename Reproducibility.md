@@ -64,7 +64,7 @@ First, we have to select the code generation mode:
 | ------------- | ------------- |
 | Column Sketch (Select-Update)  | `export MODE=column` |
 | Column Sketch (Map-Apply)   | `export MODE=column-ma`|
-| Matrix / Row Sketches (Select-Update)  | `export MODE=matrix`|
+| Matrix / Row Sketch (Select-Update)  | `export MODE=matrix`|
 
 If you are running in matrix mode, you will have to select the depth of the memory segments according to the BRAM blocks on the FPGA used. Here are the ones we used for our experiments:
 
@@ -164,7 +164,7 @@ In these experiments, we scale the size of the sketch without automated tuning a
 | ------------- | ------------- |
 | Column Sketch (Select-Update)  | run_column_ma.sh |
 | Column Sketch (Map-Apply)   | run_column_su.sh |
-| Matrix / Row Sketches (Select-Update)  | run_matrix_su.sh |
+| Matrix / Row Sketch (Select-Update)  | run_matrix_su.sh |
 
 The sketch, parameters, and I/O Controller can be set by modifying the variables at the top of the script. They are pretty much identical to the ones passed to Autotune. _You have to run the script from within the Scaling_Experiments folder._
 
