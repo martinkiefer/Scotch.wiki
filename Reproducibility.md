@@ -168,7 +168,7 @@ In these experiments, we scale the size of the sketch without automated tuning a
 
 The sketch, parameters, and I/O Controller can be set by modifying the variables at the top of the script. They are pretty much identical to the ones passed to Autotune. _You have to run the script from within the Scaling_Experiments folder._
 
-The scripts keep increasing the sketch size until compilation runs out of FPGA resources for the first time. Compiled projets end up in the ./work folder. For resource consumption, see the corresponding resource report. To compute the maximum operating frequency, you have to check the maximum negative setup slack in the timing report and adjust the target operating frequency accordingly.
+The scripts keep increasing the sketch size until compilation runs out of FPGA resources for the first time. Compiled projets end up in the ./work folder. For resource consumption, see the corresponding resource report. To compute the maximum operating frequency, you have to check the maximum negative setup slack in the timing report and adjust the target operating frequency set inside the script accordingly.
 
 
 ## Energy Consumption
