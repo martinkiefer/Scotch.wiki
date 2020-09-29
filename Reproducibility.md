@@ -183,7 +183,9 @@ Here, we measure the energy consumption of the CPU baseline with the sketch size
 Once the implementation is running, call `powerstat -R` simultaneously, leave it running for a minute. We report the average reported when terminating powerstat.
 
 ### GPU Baseline
-Here, we measure the energy consumption of the GPU baseline with the sketch size found for the FPGA accelerator by autotune. We measure energy consumption using nvidia-smi which is. 
+Here, we measure the energy consumption of the GPU baseline with the sketch size found for the FPGA accelerator by autotune. We measure energy consumption using nvidia-smi. Measuring the performance is easier if the implementation runs in an endless loop. Comment in the `while(1)` endless loop provided in a comment in every source file.
+
+Once the implementation is running, call `nvidia-smi --format=csv --query-gpu=power.draw -l 1`, leave it running for a minute. We report the average of the reported values.
 
 ## Handwritten
 Generate an accelerator using autotune as described in the Automated Tuning Section. The accelerator has to be CM with five rows on XUS with a data parallelism degree of one. The target operating frequency has to be set to 497 MHz.
