@@ -116,7 +116,7 @@ Note that each individual experiment takes several days so you definitely want t
 Let autotune run for all parameters and collect the summary sizes for the generated accelerators. The throughput is computed as the degree of data parallelism times the operating frequency times 32 as we are always using 32 Bit input values and processing rates are static. Compare them to the baseines.
 
 ### Baselines
-All baseline implementations are given in [the /Baselines folder.](https://github.com/martinkiefer/Scotch/tree/master/Baselines). For each algorithm, we provide one CPU variant and at least one GPU variant.
+All baseline implementations are given in [the /Baselines folder](https://github.com/martinkiefer/Scotch/tree/master/Baselines). For each algorithm, we provide one CPU variant and at least one GPU variant.
 
 
 #### CPU (SIMD+OpenMP)
