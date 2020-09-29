@@ -174,11 +174,12 @@ The scripts keep increasing the sketch size until compilation runs out of FPGA r
 ## Energy Consumption
 We have differentiate between FPGAs and our baselines here.
 
-###FPGAs
-For FPGAs, we use the [Intel Early Power Estimator](https://www.intel.com/content/www/us/en/programmable/support/support-resources/operation-and-testing/power/pow-powerplay.html) to get an estimate on the power consumption. First, you have to start autotune for the given sketch on S10 with d=8 and f=390.625. You grab the last successful project folder from ./work and open in in Quartus Prime. Klick Project, Generate Early Power Esitmator File. Go grab a hot beverage. When you are back, the file will be ready. You load the file into the S10 Early Power Estimator Spreadsheed. We use the reported total energy consumption reported on the title page of the spreadsheet.
+### FPGAs
+For FPGAs, we use the [Intel Early Power Estimator](https://www.intel.com/content/www/us/en/programmable/support/support-resources/operation-and-testing/power/pow-powerplay.html) to get an estimate on the power consumption. First, you have to start autotune for the given sketch on S10 with d=8 and f=390.625. You grab the last successful project folder from ./work and open in in Quartus Prime. Klick Project, Generate Early Power Esitmator File. Go grab a hot beverage. When you are back, the file will be ready. You load the file into the S10 Early Power Estimator Spreadsheet. We use the reported total energy consumption reported on the title page of the spreadsheet. Of course, you are also free to play around with A10 as well.
 
 ### CPU Baseline
 TBD
+
 ### GPU Baseline
 TBD
 
