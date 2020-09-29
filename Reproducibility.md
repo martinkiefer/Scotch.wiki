@@ -178,10 +178,12 @@ We have differentiate between FPGAs and our baselines here.
 For FPGAs, we use the [Intel Early Power Estimator](https://www.intel.com/content/www/us/en/programmable/support/support-resources/operation-and-testing/power/pow-powerplay.html) to get an estimate on the power consumption. First, you have to start autotune for the given sketch on S10 with d=8 and f=390.625. You grab the last successful project folder from ./work and open in in Quartus Prime. Klick Project, Generate Early Power Esitmator File. Go grab a hot beverage. When you are back, the file will be ready. You load the file into the S10 Early Power Estimator Spreadsheet. We use the reported total energy consumption reported on the title page of the spreadsheet. Of course, you are also free to play around with A10 as well.
 
 ### CPU Baseline
-TBD
+Here, we measure the energy consumption of the CPU baseline with the sketch size found for the FPGA accelerator by autotune. We use [Powerstat](https://github.com/ColinIanKing/powerstat) with Intel's RAPL interface. Measuring the performance is easier if the implementation runs in an endless loop. Comment in the `while(1)` endless loop provided in a comment in every source file.
+
+Once the implementation is running, call `powerstat -R` simultaneously, leave it running for a minute. We report the average reported when terminating powerstat.
 
 ### GPU Baseline
-TBD
+Here, we measure the energy consumption of the GPU baseline with the sketch size found for the FPGA accelerator by autotune. We measure energy consumption using nvidia-smi which is. 
 
 ## Handwritten
 Generate an accelerator using autotune as described in the Automated Tuning Section. The accelerator has to be CM with five rows on XUS with a data parallelism degree of one. The target operating frequency has to be set to 497 MHz.
