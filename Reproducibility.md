@@ -3,6 +3,8 @@ This page explains how the experiments in the paper 'Scotch: Generating FPGA-Acc
 
 First, you need to make sure that you satisfy all requirements for this project listed on the project main page. Baselines require GCC/CUDA.
 
+Second, make sure that you have [generated the parser](https://github.com/martinkiefer/Scotch/tree/master/ScotchDSL) and, if you run our baselines, [generate](https://github.com/martinkiefer/Scotch/tree/master/Baselines/CUDA) [input data](https://github.com/martinkiefer/Scotch/tree/master/Baselines/SIMD%2BOpenMP).
+
 In the following, we assume a Quartus Prime / Vivado installation pointed to by an environment variables (with the required licenses, obviously). For example:
 
 **Xilinx**
