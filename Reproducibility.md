@@ -1,5 +1,5 @@
 # Reproducibility
-This page explains how the experiments in the paper 'Scotch: Generating FPGA-Accelerators for Sketching at Line Rate' (publication pending) can be reproduced.
+This page explains how the experiments in the paper 'Scotch: Generating FPGA-Accelerators for Sketching at Line Rate' (publication pending) can be reproduced / how all artifcats are used.
 
 First, you need to make sure that you satisfy all requirements for this project listed on the project main page. Baselines require GCC/CUDA.
 
