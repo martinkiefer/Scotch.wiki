@@ -79,7 +79,7 @@ If you are running in matrix mode, you will have to select the depth of the memo
 
 For column sketches, you then run:
 
-`python3 ReplicatedMatrixSketchGenerator.py plain 
+`python3 autotune.py plain 
     -generator $MODE 
     -descriptor_path $DESCRIPTOR
     -dp $DP
